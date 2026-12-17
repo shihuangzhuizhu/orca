@@ -4,7 +4,7 @@ import React, { useCallback, useMemo, useRef, useState } from 'react'
 import { useAppStore } from '@/store'
 import { createProgrammaticScrollMarks } from '@/lib/list-interaction/virtualized-scrolling/programmatic-scroll-marks'
 import { selectSidebarLineageParentIdentities } from '@/store/slices/worktrees/metadata/cross-store-lineage-parents'
-import { useProjectHeaderHostContexts } from './use-project-header-host-contexts'
+import { useProjectHeaderHostViews } from './use-project-header-host-contexts'
 import { useTranslate } from '@/i18n/use-translate'
 import { useUiLanguageRevision } from '@/i18n/use-ui-language-revision'
 import { WorktreeListScrollToTopButton } from './WorktreeListScrollToTopButton'
@@ -75,13 +75,14 @@ export const VirtualizedWorktreeViewport = React.memo(function VirtualizedWorktr
   const settings = useAppStore((s) => s.settings)
   const ownershipIndex = useWindowOwnershipIndex()
   const lineageParentIdentities = useAppStoreWithHostStatuses(selectSidebarLineageParentIdentities)
-  const projectHeaderHostContexts = useProjectHeaderHostContexts({
-    rows,
-    visibleProjectRepoIdsBySection: props.visibleProjectRepoIdsBySection,
-    hosts: props.hostOptions ?? EMPTY_HOST_OPTIONS,
-    repoMap,
-    projectGrouping: props.projectGrouping
-  })
+  const { contexts: projectHeaderHostContexts, summaries: projectHeaderHostSummaries } =
+    useProjectHeaderHostViews({
+      rows,
+      visibleProjectRepoIdsBySection: props.visibleProjectRepoIdsBySection,
+      hosts: props.hostOptions ?? EMPTY_HOST_OPTIONS,
+      repoMap,
+      projectGrouping: props.projectGrouping
+    })
   const cardStyle = useAppStore(selectDrawnWorktreeCardStyle)
   const newCardStyle = cardStyle !== 'classic'
   const newCardStyleV2 = cardStyle === 'v2'
@@ -347,6 +348,7 @@ export const VirtualizedWorktreeViewport = React.memo(function VirtualizedWorktr
     nativeDrag,
     headerDrag,
     projectHeaderHostContexts,
+    projectHeaderHostSummaries,
     getCachedFolderWorkspacePathStatus,
     getLineageToggleHandler,
     toggleGroupWithScrollAnchor,

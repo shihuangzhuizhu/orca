@@ -245,7 +245,7 @@ export function useMainSidebarListModel(args: SidebarListModelArgs): SidebarList
 
   const effectiveCollapsedGroups = useEffectiveCollapsedGroups({
     occurrencePlan: planned.plan.occurrencePlan,
-    hostScopedGroups: planned.hostScoped,
+    hostScopedGroups: planned.hostLayout.hostScoped,
     collapsedGroups: args.collapsedGroups,
     agentSendTargetWorktreeId: args.agentSendTargetWorktreeId,
     groupBy,
